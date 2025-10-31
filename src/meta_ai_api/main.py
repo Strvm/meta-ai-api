@@ -267,7 +267,7 @@ class MetaAI:
         fetch_id = bot_response_message.get("fetch_id")
         sources = self.fetch_sources(fetch_id) if fetch_id else []
         medias = self.extract_media(bot_response_message)
-        return {"message": response, "sources": sources, "media": medias}
+        return {"message": response, "sources": sources, "media": medias,"uuid":self.external_conversation_id}
 
     @staticmethod
     def extract_media(json_line: dict) -> List[Dict]:
